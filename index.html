@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Aesthetic Frames | Premium Car Photo Frames</title>
+  <style>
+    :root {
+      --bg:#090909;
+      --panel:#141414;
+      --gold:#d6ad62;
+      --gold-soft:#d6ad6233;
+      --cream:#f5efe4;
+      --muted:#aaa39a;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--cream);
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1120px,92%); margin:auto; }
+
+    header {
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:#090909ef;
+      border-bottom:1px solid #ffffff16;
+      backdrop-filter:blur(12px);
+    }
+    .nav { height:72px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { font-size:17px; letter-spacing:3px; font-weight:800; white-space:nowrap; }
+    .brand span { color:var(--gold); }
+    nav { display:flex; gap:24px; color:#ddd; font-size:14px; }
+    nav a:hover { color:var(--gold); }
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:30px;
+      padding:12px 20px;
+      background:var(--gold);
+      color:#17120a;
+      font-weight:800;
+      font-size:14px;
+      border:none;
+      cursor:pointer;
+      transition:transform .15s ease,opacity .15s ease;
+    }
+    .btn:hover { transform:translateY(-1px); opacity:.94; }
+    .btn.secondary { background:transparent; color:var(--cream); border:1px solid #ffffff45; }
+    .btn.card-btn { width:100%; margin-top:14px; padding:11px 16px; font-size:13px; }
+
+    .hero {
+      padding:80px 0 68px;
+      background:
+        radial-gradient(ellipse at 75% 35%,#76552a44,transparent 44%),
+        linear-gradient(120deg,#090909,#17130e 65%,#090909);
+    }
+    .hero-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:42px; align-items:center; }
+    .eyebrow { color:var(--gold); letter-spacing:3px; text-transform:uppercase; font-size:11px; font-weight:700; }
+    h1 { font-size:clamp(40px,6vw,74px); line-height:1.03; margin:16px 0 18px; letter-spacing:-1.5px; }
+    h1 em { font-style:normal; color:var(--gold); }
+    .lead { color:#c3bdb4; line-height:1.75; max-width:520px; font-size:16px; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; }
+    .hero-notes { display:flex; gap:18px; flex-wrap:wrap; margin-top:22px; color:var(--muted); font-size:13px; }
+
+    .art {
+      min-height:340px;
+      border:1px solid #d6ad6266;
+      border-radius:10px;
+      padding:16px;
+      background:linear-gradient(145deg,#27231d,#0e0e0e);
+      box-shadow:0 22px 70px #0009;
+      transform:rotate(1deg);
+    }
+    .art-inner {
+      height:100%;
+      min-height:306px;
+      border:1px solid #d6ad6280;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:18px;
+      background:radial-gradient(ellipse at center,#b68b4a2a,transparent 60%),#101010;
+    }
+    .car { width:88%; max-width:420px; height:auto; }
+    .art small { color:var(--gold); letter-spacing:4px; font-size:10px; margin-top:12px; }
+    .art strong { font-size:24px; letter-spacing:4px; margin-top:8px; }
+
+    section { padding:70px 0; }
+    .section-head { text-align:center; margin-bottom:32px; }
+    .section-head h2 { font-size:clamp(28px,4vw,42px); margin:10px 0; }
+    .section-head p { color:var(--muted); line-height:1.6; max-width:580px; margin:0 auto; }
+
+    .size-bar { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:0 auto 30px; }
+    .size-pill {
+      background:var(--panel);
+      color:var(--cream);
+      border:1px solid #ffffff24;
+      border-radius:999px;
+      padding:9px 16px;
+      font-size:13px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .size-pill.active { background:var(--gold); color:#17120a; border-color:var(--gold); }
+
+    .products { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .product { background:var(--panel); border:1px solid #ffffff16; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+    .product-art {
+      height:230px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:radial-gradient(ellipse at center,#8b6a3b55,transparent 65%),linear-gradient(145deg,#24211d,#101010);
+      padding:18px;
+    }
+    .mini-frame {
+      width:78%;
+      height:185px;
+      border:8px solid #171717;
+      outline:1px solid #d6ad6280;
+      box-shadow:0 12px 28px #000a;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(145deg,#252525,#090909);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .mini-frame img { width:100%; height:100%; object-fit:cover; display:none; }
+    .upload-label {
+      display:inline-flex;
+      width:100%;
+      align-items:center;
+      justify-content:center;
+      margin-top:14px;
+      padding:11px 16px;
+      border:1px solid #d6ad6288;
+      border-radius:30px;
+      color:var(--gold);
+      font-size:13px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .upload-label:hover { background:#d6ad6212; }
+    .upload-input { display:none; }
+    .product-info { padding:18px; display:flex; flex-direction:column; flex:1; }
+    .product-info h3 { margin:0 0 8px; font-size:18px; }
+    .product-info p { margin:0; color:var(--muted); font-size:13px; line-height:1.55; }
+    .price { color:var(--gold); font-weight:800; font-size:16px; margin-top:14px; display:block; }
+    .meta { color:var(--muted); font-size:12px; margin-top:4px; }
+
+    .band {
+      background:linear-gradient(100deg,#1e1911,#121212);
+      border-block:1px solid var(--gold-soft);
+      text-align:center;
+    }
+    .band h2 { font-size:clamp(26px,4vw,40px); margin:10px 0 12px; }
+    .band p { color:#c5bdb1; line-height:1.7; max-width:640px; margin:0 auto; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .step { padding:24px; border:1px solid #ffffff18; border-radius:10px; background:#111; }
+    .num { color:var(--gold); font-size:13px; letter-spacing:2px; font-weight:700; }
+    .step h3 { margin:12px 0 8px; }
+    .step p { color:var(--muted); font-size:14px; line-height:1.6; }
+
+    footer { padding:34px 0; border-top:1px solid #ffffff18; color:var(--muted); font-size:13px; }
+    .foot { display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    .wa {
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:12;
+      background:#25D366;
+      color:#062b14;
+      padding:13px 18px;
+      border-radius:40px;
+      font-weight:800;
+      font-size:14px;
+      box-shadow:0 8px 24px #0009;
+    }
+    .admin-open {
+      position:fixed;
+      left:18px;
+      bottom:18px;
+      z-index:12;
+      width:44px;
+      height:44px;
+      border:1px solid #d6ad6266;
+      border-radius:50%;
+      background:#17130e;
+      color:var(--gold);
+      cursor:pointer;
+      font-size:18px;
+    }
+    .admin-panel {
+      position:fixed;
+      left:18px;
+      bottom:72px;
+      z-index:13;
+      width:min(330px,calc(100% - 36px));
+      display:none;
+      padding:18px;
+      border:1px solid #d6ad6266;
+      border-radius:12px;
+      background:#111;
+      box-shadow:0 16px 50px #000b;
+    }
+    .admin-panel.open { display:block; }
+    .admin-panel h3 { margin:0 0 14px; font-size:16px; }
+    .admin-panel label { display:block; margin:10px 0 5px; color:var(--muted); font-size:12px; }
+    .admin-panel input {
+      width:100%;
+      padding:10px 12px;
+      border:1px solid #ffffff24;
+      border-radius:8px;
+      background:#1a1a1a;
+      color:white;
+    }
+    .admin-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .admin-actions { display:flex; gap:8px; margin-top:12px; }
+    .admin-actions .btn { flex:1; padding:10px; }
+    .admin-status { min-height:18px; margin-top:9px; color:var(--muted); font-size:12px; }
+
+    @media(max-width:760px) {
+      nav { display:none; }
+      .brand { font-size:14px; letter-spacing:2px; }
+      header .btn { padding:9px 14px; font-size:12px; }
+      .hero { padding:52px 0; }
+      .hero-grid { grid-template-columns:1fr; }
+      .art { min-height:260px; transform:none; }
+      .art-inner { min-height:226px; }
+      .products,.steps { grid-template-columns:1fr; }
+      section { padding:52px 0; }
+      footer { padding-bottom:88px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">AESTHETIC <span>FRAMES</span></a>
+      <nav>
+        <a href="#collection">Collection</a>
+        <a href="#about">About Us</a>
+        <a href="#order">How to Order</a>
+      </nav>
+      <a class="btn" href="https://wa.me/918735975860?text=Hello%2C%20I%27d%20like%20to%20see%20your%20car%20frames." target="_blank" rel="noopener">WhatsApp Us</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">For the love of cars • Ahmedabad &amp; Pan-India</div>
+          <h1>Your Wall.<br><em>Your Car Style.</em></h1>
+          <p class="lead">Give your favourite cars a place in your space. Sharp matte prints in sturdy black frames made for bedrooms, desks, and garages.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#collection">Explore Collection</a>
+            <a class="btn secondary" href="https://wa.me/918735975860?text=Hello%2C%20I%27d%20like%20to%20order%20a%20car%20frame." target="_blank" rel="noopener">Order Custom Car</a>
+          </div>
+          <div class="hero-notes">
+            <span>• Matte-finish prints</span>
+            <span>• Ready to hang</span>
+            <span>• Direct WhatsApp ordering</span>
+          </div>
+        </div>
+        <div class="art">
+          <div class="art-inner">
+            <svg class="car" viewBox="0 0 500 220" role="img" aria-label="Stylized sports car">
+              <path d="M68 145 L90 105 Q105 91 150 87 L205 43 Q224 30 263 32 L344 43 Q365 47 384 73 L420 105 L444 119 L451 151 L430 166 L70 166 L52 157 Z" fill="none" stroke="#d6ad62" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M163 87 L215 49 Q230 41 259 43 L290 47 L309 87 Z M320 50 L344 55 Q360 60 376 87 L323 87 Z" fill="#d6ad6222" stroke="#d6ad62" stroke-width="3"/>
+              <path d="M55 139 H445" stroke="#d6ad62" stroke-width="3"/>
+              <circle cx="139" cy="164" r="26" fill="#090909" stroke="#d6ad62" stroke-width="5"/>
+              <circle cx="139" cy="164" r="10" fill="none" stroke="#d6ad62" stroke-width="3"/>
+              <circle cx="373" cy="164" r="26" fill="#090909" stroke="#d6ad62" stroke-width="5"/>
+              <circle cx="373" cy="164" r="10" fill="none" stroke="#d6ad62" stroke-width="3"/>
+            </svg>
+            <small>DRIVE YOUR PASSION</small>
+            <strong>CAR CULTURE</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Our Collection</div>
+          <h2>Find Your Favourite Car</h2>
+          <p>Select a frame size below to preview starting prices, then tap any frame to order directly on WhatsApp.</p>
+        </div>
+        <div class="size-bar" role="group" aria-label="Select frame size">
+          <button class="size-pill active" type="button" data-size="A4 (8×12 in)" data-price="₹299">A4 • ₹299</button>
+          <button class="size-pill" type="button" data-size="A3 (12×16 in)" data-price="₹499">A3 • ₹499</button>
+          <button class="size-pill" type="button" data-size="12×18 in" data-price="₹649">12×18 in • ₹649</button>
+        </div>
+
+        <div class="products">
+          <article class="product" data-item="Car Photo Frame">
+            <div class="product-art"><div class="mini-frame">
+              <img class="product-photo" alt="Your car photo">
+            </div></div>
+            <div class="product-info">
+              <h3>Car Photo Frame</h3>
+              <p>Choose your own car photo for this frame.</p>
+              <span class="price">From ₹299</span>
+              <span class="meta">Matte print • Ready to hang</span>
+              <label class="upload-label">Upload Your Car Photo<input class="upload-input product-photo-input" type="file" accept="image/*"></label>
+              <a class="btn card-btn" href="#">Order on WhatsApp</a>
+            </div>
+          </article>
+
+          <article class="product" data-item="Car Photo Frame">
+            <div class="product-art"><div class="mini-frame">
+              <img class="product-photo" alt="Your car photo">
+            </div></div>
+            <div class="product-info">
+              <h3>Car Photo Frame</h3>
+              <p>Choose your own car photo for this frame.</p>
+              <span class="price">From ₹299</span>
+              <span class="meta">Matte print • Ready to hang</span>
+              <label class="upload-label">Upload Your Car Photo<input class="upload-input product-photo-input" type="file" accept="image/*"></label>
+              <a class="btn card-btn" href="#">Order on WhatsApp</a>
+            </div>
+          </article>
+
+          <article class="product" data-item="Car Photo Frame">
+            <div class="product-art"><div class="mini-frame">
+              <img class="product-photo" alt="Your car photo">
+            </div></div>
+            <div class="product-info">
+              <h3>Car Photo Frame</h3>
+              <p>Choose your own car photo for this frame.</p>
+              <span class="price">From ₹299</span>
+              <span class="meta">Matte print • Ready to hang</span>
+              <label class="upload-label">Upload Your Car Photo<input class="upload-input product-photo-input" type="file" accept="image/*"></label>
+              <a class="btn card-btn" href="#">Order on WhatsApp</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="about">
+      <div class="wrap">
+        <div class="eyebrow">About Aesthetic Frames</div>
+        <h2>Built for people who live for cars</h2>
+        <p>We turn automotive passion into clean wall art. Every frame is selected and packed with care, so your favourite car looks right at home.</p>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Simple Ordering</div>
+          <h2>From Your Choice to Your Wall</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="num">01</span><h3>Choose a frame</h3><p>Pick a size and a car design—or select the custom option.</p></div>
+          <div class="step"><span class="num">02</span><h3>Message us</h3><p>Tap WhatsApp and send your frame choice with delivery details.</p></div>
+          <div class="step"><span class="num">03</span><h3>Receive at your door</h3><p>We confirm the order, prepare your frame, and arrange delivery.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 Aesthetic Frames</span>
+      <span>Ahmedabad, Gujarat • Pan-India delivery</span>
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/918735975860?text=Hello%2C%20I%27d%20like%20to%20order%20a%20car%20frame." target="_blank" rel="noopener">WhatsApp</a>
+  <button class="admin-open" id="admin-open" type="button" aria-label="Open admin panel">A</button>
+  <div class="admin-panel" id="admin-panel">
+    <h3>Admin: Frame Prices</h3>
+    <div id="login-fields">
+      <label for="admin-email">Email</label>
+      <input id="admin-email" type="email" autocomplete="username">
+      <label for="admin-password">Password</label>
+      <input id="admin-password" type="password" autocomplete="current-password">
+    </div>
+    <div id="price-fields" hidden>
+      <label for="price-a4">A4 Price</label>
+      <input id="price-a4" type="text" value="299">
+      <label for="price-a3">A3 Price</label>
+      <input id="price-a3" type="text" value="499">
+      <label for="price-12x18">12×18 Price</label>
+      <input id="price-12x18" type="text" value="649">
+    </div>
+    <div class="admin-actions">
+      <button class="btn" id="admin-action" type="button">Login</button>
+      <button class="btn secondary" id="admin-close" type="button">Close</button>
+    </div>
+    <div class="admin-status" id="admin-status"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBekulFg1dt0yqIk4OdI_Oa44k0rYF_wuA",
+      authDomain: "aesthetic-frames.firebaseapp.com",
+      projectId: "aesthetic-frames",
+      storageBucket: "aesthetic-frames.firebasestorage.app",
+      messagingSenderId: "743875674514",
+      appId: "1:743875674514:web:fed349ae3cc9056227c14b",
+      measurementId: "G-S4WTSJG0YF"
+    };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const adminUid = "HjnQ6j5YugcziO7Z5Uq4MoypnAh1";
+
+    const phone = "918735975860";
+    let selectedSize = "A4 (8×12 in)";
+    let selectedPrice = "₹299";
+    let savedPrices = { a4: 299, a3: 499, size12x18: 649 };
+
+    function priceText(value) {
+      return "₹" + Number(value).toLocaleString("en-IN");
+    }
+
+    function applyPrices() {
+      const sizeButtons = document.querySelectorAll(".size-pill");
+      sizeButtons[0].dataset.price = priceText(savedPrices.a4);
+      sizeButtons[0].textContent = "A4 • " + priceText(savedPrices.a4);
+      sizeButtons[1].dataset.price = priceText(savedPrices.a3);
+      sizeButtons[1].textContent = "A3 • " + priceText(savedPrices.a3);
+      sizeButtons[2].dataset.price = priceText(savedPrices.size12x18);
+      sizeButtons[2].textContent = "12×18 in • " + priceText(savedPrices.size12x18);
+      if (sizeButtons[0].classList.contains("active")) selectedPrice = priceText(savedPrices.a4);
+      if (sizeButtons[1].classList.contains("active")) selectedPrice = priceText(savedPrices.a3);
+      if (sizeButtons[2].classList.contains("active")) selectedPrice = priceText(savedPrices.size12x18);
+      document.querySelectorAll(".product").forEach(product => {
+        product.querySelector(".price").textContent = "From " + selectedPrice;
+      });
+      document.getElementById("price-a4").value = savedPrices.a4;
+      document.getElementById("price-a3").value = savedPrices.a3;
+      document.getElementById("price-12x18").value = savedPrices.size12x18;
+    }
+
+    async function loadPrices() {
+      try {
+        const snap = await getDoc(doc(db, "site", "prices"));
+        if (snap.exists()) {
+          savedPrices = { ...savedPrices, ...snap.data() };
+          applyPrices();
+        }
+      } catch (error) {
+        document.getElementById("admin-status").textContent = "Prices could not be loaded.";
+      }
+    }
+    loadPrices();
+
+    const panel = document.getElementById("admin-panel");
+    const loginFields = document.getElementById("login-fields");
+    const priceFields = document.getElementById("price-fields");
+    const adminAction = document.getElementById("admin-action");
+    const adminStatus = document.getElementById("admin-status");
+
+    document.getElementById("admin-open").addEventListener("click", () => {
+      panel.classList.toggle("open");
+    });
+    document.getElementById("admin-close").addEventListener("click", () => {
+      panel.classList.remove("open");
+    });
+
+    onAuthStateChanged(auth, user => {
+      if (user && user.uid === adminUid) {
+        loginFields.hidden = true;
+        priceFields.hidden = false;
+        adminAction.textContent = "Save Prices";
+        adminStatus.textContent = "Admin login active.";
+      } else {
+        loginFields.hidden = false;
+        priceFields.hidden = true;
+        adminAction.textContent = "Login";
+      }
+    });
+
+    adminAction.addEventListener("click", async () => {
+      const user = auth.currentUser;
+      if (user && user.uid === adminUid) {
+        const a4 = Number(document.getElementById("price-a4").value);
+        const a3 = Number(document.getElementById("price-a3").value);
+        const size12x18 = Number(document.getElementById("price-12x18").value);
+        if (![a4, a3, size12x18].every(value => Number.isFinite(value) && value > 0)) {
+          adminStatus.textContent = "Enter valid prices.";
+          return;
+        }
+        try {
+          await setDoc(doc(db, "site", "prices"), { a4, a3, size12x18 });
+          savedPrices = { a4, a3, size12x18 };
+          applyPrices();
+          adminStatus.textContent = "Prices saved for all visitors.";
+        } catch (error) {
+          adminStatus.textContent = "Save failed. Check database rules.";
+        }
+        return;
+      }
+
+      const email = document.getElementById("admin-email").value.trim();
+      const password = document.getElementById("admin-password").value;
+      if (!email || !password) {
+        adminStatus.textContent = "Enter email and password.";
+        return;
+      }
+      try {
+        const result = await signInWithEmailAndPassword(auth, email, password);
+        if (result.user.uid !== adminUid) {
+          await signOut(auth);
+          adminStatus.textContent = "This account is not the admin.";
+        }
+      } catch (error) {
+        const messages = {
+          "auth/invalid-credential": "Email or password is incorrect. Check the email and reset password.",
+          "auth/invalid-email": "Enter a valid email address.",
+          "auth/user-disabled": "This Firebase user is disabled.",
+          "auth/too-many-requests": "Too many attempts. Wait a little and try again.",
+          "auth/unauthorized-domain": "This website domain is not authorized in Firebase Authentication settings.",
+          "auth/operation-not-allowed": "Enable Email/Password in Firebase Authentication sign-in providers.",
+          "auth/network-request-failed": "Network problem: Firebase could not be reached."
+        };
+        adminStatus.textContent = messages[error.code] || `Login failed (${error.code || "unknown error"}).`;
+      }
+    });
+
+    document.querySelectorAll(".size-pill").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".size-pill").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        selectedSize = button.dataset.size;
+        selectedPrice = button.dataset.price;
+        document.querySelectorAll(".product").forEach(product => {
+          product.querySelector(".price").textContent = "From " + selectedPrice;
+        });
+      });
+    });
+
+    document.querySelectorAll(".card-btn").forEach(button => {
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        const item = button.closest(".product").dataset.item;
+        const message = `Hello, I'd like to order: ${item}. Size: ${selectedSize}. Starting price: ${selectedPrice}.`;
+        button.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+        window.open(button.href, "_blank", "noopener");
+      });
+    });
+
+    document.querySelectorAll(".product-photo-input").forEach(input => {
+      input.addEventListener("change", () => {
+        const file = input.files[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          alert("Please select an image file.");
+          input.value = "";
+          return;
+        }
+        const reader = new FileReader();
+        reader.addEventListener("load", () => {
+          const image = input.closest(".product").querySelector(".product-photo");
+          image.src = reader.result;
+          image.style.display = "block";
+        });
+        reader.readAsDataURL(file);
+      });
+    });
+  </script>
+</body>
+</html>
